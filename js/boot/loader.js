@@ -50,7 +50,11 @@ function report(what, done, total) {
 async function loadPages() {
   const all = [...PP_TABS, ...PP_PAGES];
   let done = 0;
+  // The published site joins every page into screens/bundle.json (tools/bundle.py). Pages it doesn't have load on their own.
+  let joined = {};
+  try { joined = await fetchJSON("screens/bundle.json"); } catch (e) {}
   const html = await pool(all, 8, async p => {
+    if (typeof joined[p] === "string") { report("pages", ++done, all.length); return joined[p]; }
     let h;
     try { h = await fetchText(p); } catch (e) { h = await fetchText(p).catch(() => { throw new Error("missing:" + p); }); }
     report("pages", ++done, all.length);
