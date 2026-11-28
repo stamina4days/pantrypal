@@ -70,3 +70,38 @@ html.text-large .first-foods, html.text-xl .first-foods { grid-template-columns:
 #onboardDialog .actions { position: sticky; bottom: 0; z-index: 5; flex: none; height: auto; margin: 12px -18px calc(-32px - env(safe-area-inset-bottom)); padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
   background: var(--paper); border-top: 3px solid var(--edge); align-items: center; }
 #onboardDialog .actions > button { margin: 0; }
+
+/* Kitchen staples page: the ones you keep as rows, the rest as chips to tap */
+.st-kept { list-style: none; margin: 6px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.st-row { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 10px; border-radius: 14px; background: var(--paper); border: 2px solid var(--line); }
+.st-row .st-art { width: 34px; height: 34px; flex: none; }
+.st-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.st-text strong { font-weight: 900; }
+.st-text .small { color: var(--muted); font-weight: 700; }
+.st-row.out { border-color: #C2341D; border-style: dashed; }
+.st-row.out .st-text .small { color: #A22B16; }
+@media (prefers-color-scheme: dark) { .st-row.out { border-color: #FF9C84; } .st-row.out .st-text .small { color: #FFB4A3; } }
+.st-btn { flex: none; min-height: 44px; padding: 4px 12px; font-size: .9rem; font-weight: 800; }
+.st-drop { flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
+.st-drop .ic { width: 18px; height: 18px; margin: 0; }
+.st-group { margin: 12px 0 0; font-size: 1rem; }
+.st-picks { margin-top: 6px; }
+html.text-xl .st-row { flex-wrap: wrap; }
+html.text-xl .st-text { flex-basis: calc(100% - 50px); }
+/* Setup: when you last shopped */
+.ob-when { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
+.ob-when .chip { min-height: 44px; }
+.ob-when .chip.on { background: #246E37; color: #FFFFFF; border-color: #246E37; }
+/* How much: "Some" unless you add an amount */
+.amt-some { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 2px 4px 2px 14px; border-radius: 14px; background: var(--paper); border: 2px solid var(--line); }
+.amt-some-word { font-weight: 900; }
+.amt-some .link-btn { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 10px; }
+/* Setup: staples as small pills, so the whole list fits in a few rows */
+.st-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.st-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px 4px 6px; background: var(--paper); color: var(--ink); border: 2px solid var(--line); font-weight: 800; }
+.st-pill .st-pill-art { width: 26px; height: 26px; flex: none; }
+.st-pills .chip.st-pill.on { background: #DCEFD9; border-color: #2F6F3E; color: #1F4D2A; }
+.st-pill.on::after { content: ""; width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: #2F6F3E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+@media (prefers-color-scheme: dark) { .st-pills .chip.st-pill.on { background: #2E4A35; border-color: #9AD39F; color: #E4F4E4; } }
+.st-drop { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); }

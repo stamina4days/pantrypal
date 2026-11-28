@@ -11,6 +11,7 @@ function openItem(id, prefill) {
   $("#fName").value = src.name || "";
   $("#fAmount").value = hasAmount(src) ? src.amount : "";
   $("#fUnit").value = src.unit || "";
+  showAmount(hasAmount(src) || !!src.unit);
   $("#fLoc").value = locLabel(src.location || settings.lastLoc || "Fridge");
   $("#fBought").value = it ? it.bought || "" : todayStr();
   $("#fExpires").value = src.expires || "";
@@ -136,6 +137,7 @@ function itemFormInit() {
     $("#fStaple").checked = isStaple(b.dataset.pick);
     itemFormChanged();
   });
+  $("#amtChange").addEventListener("click", () => { showAmount(true); $("#fAmount").focus(); });
   const step = n => { const v = Math.max(0, (Number($("#fAmount").value) || 0) + n); $("#fAmount").value = v ? String(v) : ""; };
   $("#amtMinus").addEventListener("click", () => step(-1));
   $("#amtPlus").addEventListener("click", () => step(1));
@@ -179,6 +181,7 @@ function saveItem(e, keepOpen) {
   else { const old = items.find(i => i.id === editingId); if (old && old.expires !== data.expires) data.dateGuess = false; }
   if (editingId) Object.assign(items.find(i => i.id === editingId), data);
   else { items.push(Object.assign({ id: uid(), added: todayStr() }, data)); sfx("pop"); buzz(8); toast(palPick("added", { name })); }
+  if (wasNew) stapleRestock(name);
   const key = norm(name);
   settings.staples = settings.staples.filter(s => s !== key);
   if (data.staple) settings.staples.push(key);
@@ -210,4 +213,9 @@ function freezeOrThaw() {
   saveItems();
   $("#itemDialog").close();
   renderAll();
+}
+/* How much: "Some" unless you want to give an amount. Recipes treat "some" as about enough. */
+function showAmount(on) {
+  $("#amtSome").classList.toggle("hidden", on);
+  $("#amtStepper").classList.toggle("hidden", !on);
 }
