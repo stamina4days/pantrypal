@@ -4,8 +4,8 @@
 let SUBS_PREP = [];
 const PROTEIN_GROUPS = [["seafood", ["shrimp", "salmon", "fish", "tuna"]], ["chicken", ["chicken"]], ["beef", ["ground beef", "beef", "steak", "stew meat"]],
   ["pork", ["pork", "bacon", "ham", "sausage"]], ["tofu", ["tofu"]], ["beans", ["black bean", "kidney bean", "chickpea", "lentil"]], ["eggs", ["egg"]]];
-/* Basics count as on hand unless the pantry audit said otherwise. */
-function basicHave(g) { return settings.assumeBasics && !(settings.missingBasics || []).includes(g.key.trim()); }
+/* Staples you keep count as on hand unless you've said you're out (js/core/staples.js). */
+function basicHave(g) { return stapleHave(g.key); }
 
 function addPhrase(name) { const n = norm(name); if (!PHRASES.has(n)) PHRASES.set(n, n); }
 
@@ -34,6 +34,7 @@ function prepareRecipe(r) {
 function buildMatcher() {
   for (const r of RECIPES) r.ing.forEach(s => addPhrase((s.split("|")[1] || "").trim()));
   for (const b of BASICS) { addPhrase(b); BASIC_SET.add(norm(b)); }
+  for (const [, names] of STAPLE_GROUPS) names.forEach(addPhrase);
   for (const [child, parent] of Object.entries(PARENTS)) {
     PHRASES.set(norm(child), norm(child)); addPhrase(parent); PARENT.set(norm(child), norm(parent));
   }
@@ -43,6 +44,7 @@ function buildMatcher() {
   for (const [cat, list] of Object.entries(ALLERGENS)) ALLERGEN_SETS[cat] = list.map(norm);
   SUBS_PREP = SUBS.map(s => ({ ...s, needKey: canon(s.need), useKeys: s.use.map(canon) }));
   canonCache.clear();
+  resetStaples();
   RECIPES.forEach(prepareRecipe);
 }
 

@@ -7,7 +7,7 @@ function scoreForPlan(r, inv, D, f, ctx) {
   const allocs = [], shorts = [];
   for (const g of r.ingredients) {
     if (g.opt) continue;
-    if (g.basic && basicHave(g)) continue;
+    if (stapleHave(g.key)) continue;
     const used = ctx.ingUse[g.key] || 0;
     if (used >= 2) score -= 2.5 * (used - 1);       // same main ingredient again and again gets old
     const need = ingGrams(g, f);

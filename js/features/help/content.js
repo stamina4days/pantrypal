@@ -3,7 +3,9 @@
 const HELP = [
   ["How Benji's numbers work", ["Dates: Benji guesses how long each food keeps from general food safety guidelines, counted from the day you add it. Milk is about a week in the fridge, for example. Opening a package shortens it and freezing makes it much longer. It's only an estimate, so if the package says something different, open the food and tap Edit. Each food's page has a How Benji picks this date link.",
     "Money: every food gets a price, from your receipts when you've scanned one, or a typical US grocery price. Money at risk on Today is his guess at what could be thrown out this week. Saved from the trash on Waste Less adds up the food you finished before its date. Tap either one to see how it's worked out."]],
-  ["Getting started", ["Add the food you have with +, the notepad (several at once), the receipt button, or the barcode camera. Or run a pantry audit from Settings.",
+  ["Getting started", ["You don't need to load your whole kitchen. Add the fresh food that could go bad, with Add food, the notepad (several at once), a receipt, or the barcode camera. Amounts are optional: Benji assumes you have some.",
+    "Staples like salt, rice, and canned tomatoes don't need adding at all. Pick the ones you keep in Settings, under Kitchen staples, and Benji counts them as on hand. When you run out of one, tap Out of it and it goes on your shopping list.",
+    "After you cook, Benji asks about anything in the recipe he didn't know you had, so your kitchen fills in as you go.",
     "Then use Recipes for ideas, or Plan my week to have meals planned for you. Everything works even if you never add food."]],
   ["My Food", ["Items are sorted by what expires first. Orange means 3 days or less, red means it's past the date.",
     "Tap an item to edit it, freeze it, set a reminder, or find recipes that use it. The -1 button uses one up.",

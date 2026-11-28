@@ -24,7 +24,7 @@ function findSub(g, pool, onDate) {
     for (const uk of s.useKeys) {
       const a = allocate(pool, uk, null, onDate);
       if (a) return { sub: s, item: a.allocs[0].p.item, d: a.allocs[0].p.d, alloc: null };
-      if (settings.assumeBasics && chain(uk).some(k => BASIC_SET.has(k)) && !(settings.missingBasics || []).includes(uk.trim())) return { sub: s, item: null, d: null };
+      if (stapleHave(uk)) return { sub: s, item: null, d: null };
     }
   }
   return null;
@@ -40,12 +40,12 @@ function evaluate(r, pool, diets, f, onDate) {
     let s;
     if (a) {
       const p0 = a.allocs[0].p;
-      const enough = a.enough || g.basic;
+      const enough = a.enough || g.basic || stapleHave(g.key);
       have.push({ g, item: p0.item, d: p0.d, alloc: a, enough });
       if (!enough && !g.opt) short.push({ g, need: a.need, got: a.got });
       if (!g.opt) haveReq += enough ? 1 : Math.max(0.3, a.got / a.need);
       if (!g.basic) { const w = urgencyWeight(p0.d); urgency += (g.opt ? w / 2 : w) * (enough ? 1 : 0.6); }
-    } else if (g.basic && basicHave(g)) {
+    } else if (stapleHave(g.key)) {
       if (!g.opt) haveReq++;
     } else if (!g.opt && settings.useSubs && (s = findSub(g, pool, onDate))) {
       subbed.push({ g, ...s });
