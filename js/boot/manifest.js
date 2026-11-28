@@ -37,6 +37,7 @@ const PP_PAGES = [
   "screens/settings/terms.html",
   "screens/settings/shop.html",
   "screens/settings/home-screen.html",
+  "screens/settings/staples.html",
   "screens/settings/share-kitchen.html",
   "screens/sheets/remove.html",
   "screens/sheets/list-pick.html",

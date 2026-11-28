@@ -30,7 +30,7 @@ function confirmQuick() {
   const list = parseQuick($("#quickText").value);
   if (!list.length) return;
   const snap = snapshot();
-  list.forEach(x => items.push({ id: uid(), added: todayStr(), bought: todayStr(), notes: "", barcode: "", staple: isStaple(x.name), ...x }));
+  list.forEach(x => { stapleRestock(x.name); items.push({ id: uid(), added: todayStr(), bought: todayStr(), notes: "", barcode: "", staple: isStaple(x.name), ...x }); });
   saveItems();
   $("#quickDialog").close();
   renderAll();
