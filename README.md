@@ -10,6 +10,12 @@ A farmers market style: a striped awning across the top, price-tag food cards, f
 - **Every button opens its own page.** Pages slide in from the right with a striped awning in the color of their tab, and a Back button up top. Your phone's back button and swipe-back work too.
 - **Every page has an address,** so you can bookmark or share it. For example `#/recipe/shakshuka`, `#/cook/shakshuka`, `#/place/Fridge`, `#/collection/quick`, `#/plan/week`, `#/badges`, `#/tips`, `#/settings`.
 
+## New in version 11.25
+- **No more loading your whole kitchen.** Setup now asks only about the fresh food in your fridge that could go bad this week, with a tap for when you last shopped, so the dates start in the right place. No amounts and no typed dates.
+- **Kitchen staples.** Tell Benji once which staples you keep, like salt, spices, rice, pasta, canned tomatoes, broth, and garlic, and he counts them as on hand for every recipe. There's nothing to track. When you run out, tap Out of it on the recipe or on the Kitchen staples page (in Settings and Search, or `#/staples`), and it goes on your shopping list. Checking it off with I bought these puts it back on hand.
+- **Your kitchen fills in as you go.** After you cook, Benji asks about anything in the recipe he didn't know you had: Used it up, Have some left (it goes in My Food), or Always keep it (it becomes a staple).
+- **Amounts are optional.** Add food now just says Some. Tap Add an amount if you want to give one.
+
 ## New in version 11.24
 - **Opens about three times faster.** The published site joins the app's 158 scripts, 51 style sheets, and 40 pages into three files, so a phone makes about 35 downloads instead of over 300 to open it. On a slow connection the start screen shows up in about 3 seconds instead of 8. The joining happens automatically on GitHub (`.github/workflows/publish.yml` runs `tools/bundle.py`), and the repo keeps the separate files for editing.
 - **Easier to read.** The What can I cook? button, the photo booth's picked buttons in dark mode, the shop's Best deal ribbon, and the old bundle price have stronger contrast. Buttons that fill in their words later now have a label from the start, for screen readers.
