@@ -1,5 +1,5 @@
 "use strict";
-/* Setup, both the first time (how the app looks, then pantry staples) and later from Settings
+/* Setup, both the first time (how the app looks, what's in the fridge, and the staples you keep) and later from Settings
    (people, diet, cooking time, and equipment). */
 let ob = null;
 function openOnboarding(mode) {
@@ -9,33 +9,48 @@ function openOnboarding(mode) {
   renderOnboarding();
   if (!$("#onboardDialog").open) $("#onboardDialog").showModal();
 }
-function obLast() { return ob.mode === "first" ? 4 : 3; }
-/* First time: just two short steps, the look of the app, then the food you have right now.
-   Household, diet, and cooking questions wait in Settings (People, diet, cooking time, and equipment). */
-/* Only pantry staples that keep for months, so nothing tapped here can go bad soon. Fresh food goes in through Add food with its own date. */
-const FIRST_FOODS = ["Rice", "Pasta", "Flour", "Sugar", "Salt", "Olive oil", "Oats", "Cereal", "Honey", "Canned soup",
-  "Canned tomatoes", "Canned beans", "Canned tuna", "Chicken broth", "Pasta sauce", "Lentils", "Soy sauce", "Coffee"];
-let obPicked = new Set();
-function obStepNo() { return ob.mode === "first" ? (ob.step === 0 ? 1 : 2) : ob.step; }
+function obLast() { return ob.mode === "first" ? 5 : 3; }
+/* First time: three short steps. How the app looks, the fresh food that could go bad this week, and the staples you keep.
+   Nothing gets an amount or a typed date: Benji guesses from when you shopped. Household, diet, and cooking questions wait
+   in Settings (People, diet, cooking time, and equipment). */
+const FIRST_FOODS = ["Milk", "Eggs", "Cheese", "Yogurt", "Chicken", "Ground beef", "Bacon", "Lettuce", "Spinach", "Tomatoes",
+  "Bell peppers", "Carrots", "Broccoli", "Mushrooms", "Cucumber", "Apples", "Bananas", "Strawberries", "Avocados", "Lemons", "Bread", "Tortillas"];
+/* When you shopped, so the dates start in the right place */
+const OB_WHEN = [[0, "Today"], [3, "A few days ago"], [7, "About a week ago"]];
+let obPicked = new Set(), obAgo = 3, obStaples = null;
+function obStepNo() { return ob.mode === "first" ? ({ 0: 1, 4: 2, 5: 3 }[ob.step] || 1) : ob.step; }
 function addFirstFoods() {
   let n = 0;
+  const bought = addDaysFrom(todayStr(), -obAgo);
   obPicked.forEach(raw => {
     const name = t(raw);
     if (items.some(i => norm(i.name) === norm(name))) return;
-    const loc = "Pantry", est = estimateShelf(name, loc);
-    items.push({ id: uid(), added: todayStr(), bought: todayStr(), verified: todayStr(), name, amount: null, unit: "", location: loc,
-      expires: est ? addDaysFrom(todayStr(), est.days) : "", notes: "", barcode: "", staple: isStaple(name), dateGuess: !!est });
+    const loc = guessLoc(name), est = estimateShelf(name, loc);
+    // A food that would already be past its usual time gets today, so it shows up as "eat it now" instead of gone bad
+    let expires = est ? addDaysFrom(bought, est.days) : "";
+    if (expires && expires < todayStr()) expires = todayStr();
+    items.push({ id: uid(), added: todayStr(), bought, verified: todayStr(), name, amount: null, unit: "", location: loc,
+      expires, notes: "", barcode: "", staple: isStaple(name), dateGuess: !!est });
     n++;
   });
   obPicked = new Set();
   if (n) { saveItems(); toast(tn(n, "Added 1 food. Tap it on My Food to change anything.", "Added {n} foods. Tap any of them on My Food to change anything.")); }
   return n;
 }
+/* The staples tapped in setup become the ones Benji counts as on hand */
+function obStaplesStart() { if (!obStaples) obStaples = new Set(STAPLE_GROUPS.flatMap(([, names]) => names).filter(keepsStaple)); }
+function saveFirstStaples() {
+  if (!obStaples) return;
+  STAPLE_GROUPS.forEach(([, names]) => names.forEach(n => setStapleKept(n, obStaples.has(n))));
+  settings.assumeBasics = true;
+  obStaples = null;
+  saveSettings();
+}
 function renderOnboarding() {
   const d = ob.data, body = $("#obBody");
   const check = (id, on, label) => `<label class="check"><input type="checkbox" data-ob="${id}" ${on ? "checked" : ""}> <span>${esc(label)}</span></label>`;
   const opts = (list, cur) => list.map(([v, l]) => `<option value="${v}" ${String(v) === String(cur) ? "selected" : ""}>${esc(l)}</option>`).join("");
-  let h = `<p class="muted small">${esc(t("Step {a} of {b}", { a: obStepNo(), b: ob.mode === "first" ? 2 : 3 }))}</p>`;
+  let h = `<p class="muted small">${esc(t("Step {a} of {b}", { a: obStepNo(), b: 3 }))}</p>`;
   if (ob.step === 0) {
     h += palBubble("wink", t("It plans meals around the food you already have, so less goes to waste. This takes a few seconds, and you can change any of it later."), [], "pal-big")
       + `<h2 class="center">${esc(t("Welcome to Benji's Kitchen"))}</h2>
@@ -75,19 +90,26 @@ function renderOnboarding() {
       <h3>${esc(t("Kitchen equipment"))}</h3>
       ${EQUIPMENT.map(e => check("equip:" + e, d.equipment.includes(e), t(EQUIP_LABEL[e]))).join("")}
       <p class="muted small">${esc(t("Everyone has a stovetop. Recipes that need something you don't have are hidden."))}</p>`;
-  } else {
-    h += palBubble("hungry", t("What's in your pantry right now? Tap the staples you have. Fresh food like milk and eggs goes in with Add food, so each one gets its own date."), [])
+  } else if (ob.step === 4) {
+    h += palBubble("hungry", t("What's in your fridge that could go bad this week? Tap any you have. No amounts, no dates. Benji guesses those."), [])
       + `<div class="first-foods">${FIRST_FOODS.map(n => { const on = obPicked.has(n);
         return `<button type="button" class="pick-chip ff-pick ${on ? "on" : ""}" aria-pressed="${on}" data-ff="${esc(n)}">${foodArt(t(n), null, "pick-art")}<span>${esc(t(n))}</span></button>`; }).join("")}</div>
-      <button type="button" id="obAudit" class="link-btn ff-more">${esc(t("Got lots more? Go through the whole kitchen"))}</button>
+      <h3 id="obWhenLabel">${esc(t("When did you last shop?"))}</h3>
+      <div class="ob-when" role="group" aria-labelledby="obWhenLabel">${OB_WHEN.map(([d, l]) =>
+        `<button type="button" class="chip ${obAgo === d ? "on" : ""}" aria-pressed="${obAgo === d}" data-ago="${d}">${esc(t(l))}</button>`).join("")}</div>
       <button type="button" id="obSample" class="link-btn ff-more">${esc(t("Just looking? Try a sample kitchen"))}</button>
-      <p class="muted small">${esc(t("Nothing in there yet? Just tap Done. Recipes, meal plans, and cook mode all work without food."))}</p>`;
+      <p class="muted small">${esc(t("Nothing in there yet? Just tap Next. You can add food anytime with Add food or a receipt."))}</p>`;
+  } else {
+    obStaplesStart();
+    h += palBubble("wink", t("Last one. What do you always keep around? Benji counts these as on hand for recipes, so you never have to track them."), [])
+      + STAPLE_GROUPS.map(([group, names]) => `<h3>${esc(t(group))}</h3><div class="st-pills">${names.map(n => { const on = obStaples.has(n);
+        return `<button type="button" class="chip st-pill ${on ? "on" : ""}" aria-pressed="${on}" data-fs="${esc(n)}">${foodArt(t(n), null, "st-pill-art")}<span>${esc(t(n))}</span></button>`; }).join("")}</div>`).join("")
+      + `<p class="muted small">${esc(t("Run out of one later? Tap Out of it on a recipe or in Settings, under Kitchen staples, and it goes on your shopping list."))}</p>`;
   }
   body.innerHTML = h;
   $("#obBack").classList.toggle("hidden", ob.step === (ob.mode === "first" ? 0 : 1));
-  $("#obNext").textContent = ob.mode === "first" && ob.step === 4
-    ? (obPicked.size ? tn(obPicked.size, "Add 1 food", "Add {n} foods") : t("Done")) : ob.step === obLast() ? t("Save") : t("Next");
-  $("#obSkip").classList.toggle("hidden", ob.mode !== "first" || ob.step === 4);
+  $("#obNext").textContent = ob.mode === "first" && ob.step === 5 ? t("Done") : ob.step === obLast() ? t("Save") : t("Next");
+  $("#obSkip").classList.toggle("hidden", ob.mode !== "first" || ob.step >= 4);
 }
 function obRead() {
   const d = ob.data;
@@ -115,8 +137,9 @@ function obSave() {
 }
 function obNext() {
   obRead();
-  if (ob.mode === "first" && ob.step === 4) { obSave(); addFirstFoods(); renderAll(); $("#onboardDialog").close(); return; }
+  if (ob.mode === "first" && ob.step === 5) { obSave(); saveFirstStaples(); addFirstFoods(); renderAll(); $("#onboardDialog").close(); return; }
   if (ob.step >= obLast()) { obSave(); $("#onboardDialog").close(); toast(t("Saved your preferences.")); return; }
   ob.step = ob.mode === "first" && ob.step === 0 ? 4 : ob.step + 1;
   renderOnboarding();
+  $("#onboardDialog").scrollTop = 0;
 }

@@ -77,6 +77,8 @@ function init() {
   $("#servMinus").addEventListener("click", () => changeServings(-1));
   $("#servPlus").addEventListener("click", () => changeServings(1));
   $("#cookedBtn").addEventListener("click", showCookedPanel);
+  $("#cookedList").addEventListener("click", e => { const b = e.target.closest("[data-cv]"); if (b) pickCookedAsk(b); });
+  $("#recipeBody").addEventListener("click", e => { const b = e.target.closest("[data-out]"); if (b) recipeStapleOut(b.dataset.out); });
   $("#confirmCooked").addEventListener("click", confirmCooked);
   $("#leftoverChk").addEventListener("change", e => $("#leftoverRow").classList.toggle("hidden", !e.target.checked));
   $("#cookedList").addEventListener("click", e => {
@@ -181,7 +183,6 @@ function init() {
 
   // Settings
   $("#settingsBtn").addEventListener("click", () => {
-    $("#assumeBasics").checked = settings.assumeBasics;
     $("#useSubs").checked = settings.useSubs;
     $("#remindersToggle").checked = settings.reminders;
     setPressed("#textSize", $(`#textSize [data-size="${textSizeNow()}"]`));
@@ -191,7 +192,7 @@ function init() {
     $("#settingsDialog").showModal();
   });
   $("#closeSettings").addEventListener("click", () => $("#settingsDialog").close());
-  $("#assumeBasics").addEventListener("change", e => { settings.assumeBasics = e.target.checked; saveSettings(); renderAll(); });
+  $("#staplesBtn").addEventListener("click", () => { $("#settingsDialog").close(); openStaples(); });
   $("#useSubs").addEventListener("change", e => { settings.useSubs = e.target.checked; saveSettings(); renderAll(); });
   segment("#textSize", "size", v => setTextSize(v));
   segment("#screenSize", "screen", v => { settings.screenSize = v; saveSettings(); if (window.ppSetScreen) ppSetScreen(v); });
