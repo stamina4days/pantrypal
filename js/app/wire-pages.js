@@ -61,6 +61,7 @@ function pagesInit() {
   if (typeof Motion !== "undefined") Motion.init();
   talkInit();
   homeScreenInit();
+  staplesInit();
   kitchenShareInit();
   syncInit();
   orderInit();

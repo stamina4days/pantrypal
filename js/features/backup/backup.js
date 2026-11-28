@@ -55,7 +55,7 @@ function importBackup(file) {
         myRecipes.forEach(addMineToRecipes);
       }
       if (data.settings) {
-        ["favorites", "staples", "diets", "missingBasics"].forEach(k => { if (Array.isArray(data.settings[k])) settings[k] = data.settings[k]; });
+        ["favorites", "staples", "staplesKept", "diets", "missingBasics"].forEach(k => { if (Array.isArray(data.settings[k])) settings[k] = data.settings[k]; });
         ["household", "ratings", "usage"].forEach(k => { if (data.settings[k] && typeof data.settings[k] === "object") settings[k] = data.settings[k]; });
         settings.onboarded = true;
       }

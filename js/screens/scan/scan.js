@@ -60,7 +60,7 @@ async function lookupBarcode(code) {
   const note = $("#scanNote");
   const fill = (name, unit, loc) => {
     $("#fName").value = name;
-    if (unit && !$("#fUnit").value) $("#fUnit").value = unit;
+    if (unit && !$("#fUnit").value) { $("#fUnit").value = unit; showAmount(true); }
     if (loc) $("#fLoc").value = locLabel(loc);
     $("#fStaple").checked = isStaple(name);
     if (!$("#fExpires").value) suggestExpiry(true);
