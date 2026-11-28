@@ -10,6 +10,11 @@ A farmers market style: a striped awning across the top, price-tag food cards, f
 - **Every button opens its own page.** Pages slide in from the right with a striped awning in the color of their tab, and a Back button up top. Your phone's back button and swipe-back work too.
 - **Every page has an address,** so you can bookmark or share it. For example `#/recipe/shakshuka`, `#/cook/shakshuka`, `#/place/Fridge`, `#/collection/quick`, `#/plan/week`, `#/badges`, `#/tips`, `#/settings`.
 
+## New in version 11.24
+- **Opens about three times faster.** The published site joins the app's 158 scripts, 51 style sheets, and 40 pages into three files, so a phone makes about 35 downloads instead of over 300 to open it. On a slow connection the start screen shows up in about 3 seconds instead of 8. The joining happens automatically on GitHub (`.github/workflows/publish.yml` runs `tools/bundle.py`), and the repo keeps the separate files for editing.
+- **Easier to read.** The What can I cook? button, the photo booth's picked buttons in dark mode, the shop's Best deal ribbon, and the old bundle price have stronger contrast. Buttons that fill in their words later now have a label from the start, for screen readers.
+- **Tidier.** Four pictures nothing used anymore are gone.
+
 ## New in version 11.23
 - **A new name: Benji's Kitchen.** Pantry Pal is now Benji's Kitchen, named after its mascot. The web address and everything saved on your phone stay the same.
 
@@ -102,7 +107,6 @@ A farmers market style: a striped awning across the top, price-tag food cards, f
 - **Money smarts for everyone, free.** Money at risk, recipes ranked by money saved, the week plan that rescues the most money, and the smarter Fridge Sort (all described under 11.7) are now part of the free app.
 - **Benji's shop.** Settings, Search, or `#/shop` opens a shop for optional extras. The first is the Fun hat pack ($1.99): a cowboy hat, a pirate hat, a viking helmet, and a frog hat, which also show on the hats page under "From Benji's shop." Buy opens a Square checkout; the buyer then gets an unlock code or link (`#/redeem/<code>`). Codes are signed, so the app can check them on the phone and nobody can make one up, and they're saved in backups. Everything that saves food and money stays free. Buying goes through the Square payment link in `buyUrl` in `data/store.js`.
 - **Terms and food safety.** A new page in Settings, About, and Search (or `#/terms`) explains that every date is an estimate and to check food before eating it, plus notes on allergies, estimates, your data, and no guarantees. The start screen mentions it the first time, and each food's page has a short reminder under its freshness bar.
-
 ## New in version 11.7
 - **Money at risk.** Benji now thinks about waste in dollars. Each food gets a value (from your receipts when known) and a chance of spoiling before it's used, which starts from the days left and rises for foods your kitchen has tossed before. Today shows how much food money could go to waste this week. The engine and everything that plugs it in live in `js/features/money/money.js`.
 - **Recipes ranked by money saved.** For You puts the recipes that save the most food money first, each card says "Saves about $X", and All recipes has a "Saves the most food money" sort. Today's special picks the rescue that saves the most.
