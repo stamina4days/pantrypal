@@ -119,11 +119,11 @@
 /* The bundle: gold border, a sunburst, and a Best deal ribbon */
 .sp-bundle { border-color: #C99A1F; border-width: 4px; box-shadow: 0 5px 0 #8A6A12;
   background: repeating-conic-gradient(from 0deg at 50% 0%, #FFF0B8 0 8deg, #FBF3E4 8deg 16deg); }
-.sp-ribbon { position: absolute; top: 22px; left: -6px; padding: 3px 12px 3px 14px; background: #E5482F; color: #FFFFFF; font-weight: 900; font-size: .8rem;
+.sp-ribbon { position: absolute; top: 22px; left: -6px; padding: 3px 12px 3px 14px; background: #C2341D; color: #FFFFFF; font-weight: 900; font-size: .8rem;
   border-radius: 0 6px 6px 0; box-shadow: 0 2px 0 #8E2412; }
 .sp-bundle .sp-head { margin-top: 18px; }
 .sp-was { margin: 0 0 10px; font-weight: 800; font-size: .9rem; color: #3A3328; }
-.sp-was s { color: #7A7060; }
+.sp-was s { color: #6A6152; }
 .sp-was b { color: #B5321C; font-size: 1.05rem; }
 .sp-poster .store-owned { color: #1C5E30; }
 /* Tip jar: three tiers, each more golden than the last */

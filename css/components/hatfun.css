@@ -111,7 +111,7 @@
 .booth-nohat { font-weight: 800; font-size: .85rem; }
 .booth-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .booth-chips .chip { min-height: 44px; }
-.booth-chips .chip.on { background: var(--leaf-deep); color: #FFFFFF; border-color: var(--leaf-deep); }
+.booth-chips .chip.on { background: #246E37; color: #FFFFFF; border-color: #246E37; }
 .booth-cap { display: flex; flex-direction: column; gap: 4px; margin: 16px 0 12px; font-weight: 800; }
 .booth-cap input { width: 100%; }
 .booth-actions { display: grid; gap: 10px; }
