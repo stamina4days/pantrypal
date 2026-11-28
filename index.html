@@ -23,7 +23,7 @@
 <script>
 /* Runs first. After an update, clear the old offline copy so old and new files never mix. Bump BUILD with every release. */
 (function () {
-  var BUILD = "11.24";
+  var BUILD = "11.25";
   try {
     if (localStorage.getItem("pantrypal.fast")) document.documentElement.classList.add("fast");
     try { var st = JSON.parse(localStorage.getItem("pantrypal.settings.v1") || "{}"); var ts = st.textSize || (st.largeText ? "large" : ""); if (ts && ts !== "normal") document.documentElement.classList.add("text-" + ts); } catch (e2) {}
@@ -179,6 +179,7 @@
 
 <!-- Scripts run in this order. Data first, then the app, then the page loader. -->
 <script src="data/food/basics.js" defer></script>
+<script src="data/food/staples.js" defer></script>
 <script src="data/food/aliases.js" defer></script>
 <script src="data/food/parents.js" defer></script>
 <script src="data/food/ignore.js" defer></script>
@@ -215,6 +216,7 @@
 <script src="js/core/diets.js" defer></script>
 <script src="js/core/recipe-store.js" defer></script>
 <script src="js/core/recipe-prep.js" defer></script>
+<script src="js/core/staples.js" defer></script>
 <script src="js/core/recipe-lang.js" defer></script>
 <script src="js/core/shelf-life.js" defer></script>
 <script src="js/core/scoring.js" defer></script>
@@ -314,6 +316,7 @@
 <script src="js/screens/food/special.js" defer></script>
 <script src="js/screens/stats/jar.js" defer></script>
 <script src="js/screens/home-screen/home-screen.js" defer></script>
+<script src="js/screens/staples/staples.js" defer></script>
 <script src="js/screens/today/today.js" defer></script>
 <script src="js/screens/search/search.js" defer></script>
 <script src="js/screens/play/fridge-sort.js" defer></script>
