@@ -22,6 +22,7 @@ function showCookedPanel() {
     }
     return `<label class="cooked-row"><input type="checkbox" class="used-all" data-id="${item.id}"> ${esc(item.name)} <span class="muted small">(${esc(t("used it up"))})</span></label>`;
   }).join("") || `<p class="muted small">${esc(t("None of your tracked food is in this recipe."))}</p>`;
+  $("#cookedList").insertAdjacentHTML("beforeend", cookedAskHtml());
   const deps = openMealId ? plan.filter(m => m.fromId === openMealId) : [];
   const depServ = deps.reduce((a, m) => a + m.servings, 0);
   $("#leftoverChk").checked = depServ > 0;
@@ -48,7 +49,8 @@ function confirmCooked() {
     const it = items.find(i => i.id === c.dataset.id);
     if (it) { removeItem(it, "used"); changed++; }
   });
-  let extra = "";
+  const learned = applyCookedAsk();
+  let extra = learned ? " " + learned : "";
   if ($("#leftoverChk").checked) {
     const n = Math.max(1, Number($("#leftoverServ").value) || 1);
     const keep = Math.max(1, Math.min(r.keeps || 4, 5));
@@ -65,6 +67,54 @@ function confirmCooked() {
   $("#recipeDialog").close();
   toast((changed ? tn(changed, "Nice! Updated 1 item.", "Nice! Updated {n} items.") : t("Nice!")) + extra + stapleSuffix(), snap);
   renderAll();
+}
+
+/* Fill in as you go: the recipe needed things Benji didn't know you had, and you cooked it anyway.
+   One tap each says whether there's some left (it goes in My Food) or it's a staple you always keep. */
+let cookedAsk = [];
+/* The staples-list name for an ingredient, like Pasta for penne, if it's something people keep around */
+function stapleChoiceFor(g) {
+  const ch = chain(g.key);
+  for (const [, names] of STAPLE_GROUPS) { const n = names.find(x => ch.includes(" " + stapleKey(x) + " ")); if (n) return n; }
+  return null;
+}
+function cookedAskHtml() {
+  const seen = new Set();
+  cookedAsk = openResult.missing.filter(g => !g.opt && !seen.has(g.key) && seen.add(g.key)).slice(0, 8).map(g => {
+    const out = stapleIsOut(g.key);
+    const name = out ? stapleName(stapleFor(g.key)) : (g.name.charAt(0).toUpperCase() + g.name.slice(1));
+    return { g, name, out, keep: out ? null : stapleChoiceFor(g), pick: "none" };
+  });
+  if (!cookedAsk.length) return "";
+  const chip = (i, v, label, on) => `<button type="button" class="chip ${on ? "on" : ""}" aria-pressed="${on}" data-ca="${i}" data-cv="${v}">${esc(label)}</button>`;
+  return `<div class="cooked-ask"><h4>${esc(t("Did you have these?"))}</h4>
+    <p class="muted small">${esc(t("Benji didn't know you had them. Tell him once and he'll remember."))}</p>
+    ${cookedAsk.map((x, i) => `<div class="ca-row"><span class="ca-name">${foodArt(x.name, null, "ca-art")}<strong>${esc(x.name)}</strong></span>
+      <div class="ca-chips" role="group" aria-label="${esc(x.name)}">${chip(i, "none", t("Used it up"), true)}${x.out
+        ? chip(i, "back", t("Still have some"), false)
+        : chip(i, "some", t("Have some left"), false) + (x.keep ? chip(i, "keep", t("Always keep it"), false) : "")}</div></div>`).join("")}</div>`;
+}
+function pickCookedAsk(b) {
+  const x = cookedAsk[Number(b.dataset.ca)]; if (!x) return;
+  x.pick = b.dataset.cv;
+  b.parentElement.querySelectorAll("button").forEach(c => { const on = c === b; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+  sfx("tick");
+}
+function applyCookedAsk() {
+  let added = 0, kept = 0;
+  cookedAsk.forEach(x => {
+    if (x.pick === "back") { stapleRestock(x.name); kept++; }
+    else if (x.pick === "keep" && x.keep) { setStapleKept(x.keep, true); stapleRestock(x.keep); kept++; }
+    else if (x.pick === "some") {
+      const loc = guessLoc(x.name), est = estimateShelf(x.name, loc);
+      items.push({ id: uid(), added: todayStr(), bought: todayStr(), verified: todayStr(), name: x.name, amount: null, unit: "", location: loc,
+        expires: est ? addDaysFrom(todayStr(), est.days) : "", notes: "", barcode: "", staple: isStaple(x.name), dateGuess: !!est });
+      added++;
+    }
+  });
+  cookedAsk = [];
+  if (kept) saveSettings();
+  return [added ? tn(added, "Added 1 food to My Food.", "Added {n} foods to My Food.") : "", kept ? tn(kept, "1 staple is on hand.", "{n} staples are on hand.") : ""].filter(Boolean).join(" ");
 }
 
 /* Meal plan panel */

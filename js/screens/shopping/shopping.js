@@ -70,7 +70,10 @@ function moveCheckedToFood() {
   const list = currentList(); if (!list) return;
   const done = list.items.filter(x => x.done);
   const snap = snapshot();
+  let restocked = 0;
   done.forEach(x => {
+    // Staples you keep just count as on hand again, with nothing to track
+    if (stapleRestock(x.name)) { restocked++; return; }
     // "2 lb" on the list becomes the amount in My Food
     const parsed = x.amt ? parseQuick(x.amt + " " + x.name)[0] : null;
     const loc = guessLoc(x.name), est = estimateShelf(x.name, loc);
@@ -83,7 +86,9 @@ function moveCheckedToFood() {
   saveItems(); saveShopping();
   renderAll();
   if (typeof Motion !== "undefined") Motion.unpack(done.map(x => x.name));
-  toast(tn(done.length, "Put 1 thing away in My Food. Tap it to change the date.", "Put {n} things away in My Food. Tap any to change its date."), snap);
+  const put = done.length - restocked;
+  toast([put ? tn(put, "Put 1 thing away in My Food. Tap it to change the date.", "Put {n} things away in My Food. Tap any to change its date.") : "",
+    restocked ? tn(restocked, "1 staple is back on hand.", "{n} staples are back on hand.") : ""].filter(Boolean).join(" "), snap);
 }
 async function shareList() {
   const list = currentList(); if (!list) return;

@@ -12,8 +12,9 @@ function kitchenInit() {
     if (b.dataset.people) { obRead(); ob.data.people = Math.max(1, Math.min(12, ob.data.people + Number(b.dataset.people))); renderOnboarding(); }
     if (b.dataset.cuisine) { obRead(); const c = b.dataset.cuisine; ob.data.cuisines = ob.data.cuisines.includes(c) ? ob.data.cuisines.filter(x => x !== c) : [...ob.data.cuisines, c]; renderOnboarding(); }
     if (b.dataset.ff) { const n = b.dataset.ff; obPicked.has(n) ? obPicked.delete(n) : obPicked.add(n); sfx("tick"); renderOnboarding(); }
-    if (b.id === "obAudit") { obRead(); obSave(); addFirstFoods(); $("#onboardDialog").close(); openAudit(); }
-    if (b.id === "obSample") { obRead(); obSave(); obPicked = new Set(); $("#onboardDialog").close(); loadSample(); }
+    if (b.dataset.fs) { const n = b.dataset.fs; obStaples.has(n) ? obStaples.delete(n) : obStaples.add(n); sfx("tick"); renderOnboarding(); }
+    if (b.dataset.ago) { obAgo = Number(b.dataset.ago); renderOnboarding(); }
+    if (b.id === "obSample") { obRead(); obSave(); obPicked = new Set(); obStaples = null; $("#onboardDialog").close(); loadSample(); }
   });
   $("#onboardDialog").addEventListener("close", () => { if (!settings.onboarded) { settings.onboarded = true; saveSettings(); } });
 
