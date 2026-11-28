@@ -56,14 +56,17 @@ link_re = re.compile(r'[ \t]*<link rel="stylesheet" href="(css/[^"]+)">\n')
 sheets = link_re.findall(html)
 if len(sheets) < 10:
     sys.exit("Found only %d style sheets in index.html." % len(sheets))
-url_re = re.compile(r'url\(\s*(["\']?)([^)"\']+)\1\s*\)')
+# A quoted url("...") is matched whole, so a picture written inline (data:...) keeps the url(#n) inside it as is
+url_re = re.compile(r'url\(\s*(?:"([^"]*)"|\'([^\']*)\'|([^)\s"\']*))\s*\)')
 css = []
 for p in sheets:
     need(p)
     base = posixpath.dirname(p)
     def fix(m, base=base):
-        q, u = m.group(1), m.group(2)
-        if re.match(r"^(data:|https?:|/|#)", u):
+        if m.group(1) is not None: q, u = '"', m.group(1)
+        elif m.group(2) is not None: q, u = "'", m.group(2)
+        else: q, u = "", m.group(3)
+        if not u or re.match(r"^(data:|https?:|/|#|%23)", u):
             return m.group(0)
         target = posixpath.normpath(posixpath.join(base, u))
         return "url(%s%s%s)" % (q, posixpath.relpath(target, "css"), q)
