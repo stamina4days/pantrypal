@@ -31,7 +31,7 @@ const collectionDef = id => COLLECTIONS.find(x => x.id === id) || (id === "rescu
 let cookNowCache = { sig: null, n: 0 };
 function cookNowCount() {
   if (!items.length) return 0;
-  const sig = items.map(i => i.id + ":" + (i.amount ?? "") + ":" + (i.location || "") + ":" + (i.expires || "")).join("|") + "|" + settings.diets.join(",") + "|" + !!settings.assumeBasics + "|" + !!settings.useSubs;
+  const sig = items.map(i => i.id + ":" + (i.amount ?? "") + ":" + (i.location || "") + ":" + (i.expires || "")).join("|") + "|" + settings.diets.join(",") + "|" + !!settings.assumeBasics + "|" + staplesKept().join(",") + "|" + (settings.missingBasics || []).join(",") + "|" + !!settings.useSubs;
   if (cookNowCache.sig === sig) return cookNowCache.n;
   const n = collectionResults(COOK_NOW).filter(COOK_FILTERS.ready).length;
   cookNowCache = { sig, n };

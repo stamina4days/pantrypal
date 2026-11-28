@@ -39,8 +39,10 @@
       <p id="suggestNote" class="muted small" aria-live="polite"></p>
     </div>
 
-    <div class="field how-much"><span class="field-label"><span data-t>How much</span> <span class="opt" data-t>(optional)</span></span>
-      <div class="stepper">
+    <div class="field how-much"><span class="field-label" id="amtLabel" data-t>How much</span>
+      <div id="amtSome" class="amt-some"><span class="amt-some-word" data-t>Some</span>
+        <button type="button" id="amtChange" class="link-btn" aria-describedby="amtLabel" data-t>Add an amount</button></div>
+      <div id="amtStepper" class="stepper hidden">
         <button type="button" id="amtMinus" data-t-aria="Less" aria-label="Less">-</button>
         <input id="fAmount" type="number" inputmode="decimal" min="0" step="any" data-t-aria="Amount" aria-label="Amount">
         <input id="fUnit" list="units" data-t-ph="unit" placeholder="unit" data-t-aria="Unit" aria-label="Unit">
