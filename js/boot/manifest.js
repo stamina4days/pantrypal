@@ -28,6 +28,8 @@ const PP_PAGES = [
   "screens/stats/badges.html",
   "screens/stats/tips.html",
   "screens/stats/recap.html",
+  "screens/stats/jar.html",
+  "screens/sheets/evening.html",
   "screens/food/order.html",
   "screens/settings/settings.html",
   "screens/settings/setup.html",

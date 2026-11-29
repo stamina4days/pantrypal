@@ -1,6 +1,10 @@
 <!-- TODAY: the home screen, drawn as Benji's kitchen. Every part of the room is a button. -->
 <section id="tab-today" class="tab active" aria-labelledby="tabbtn-today">
   <div class="kitchen scene">
+    <div class="k-top">
+      <button id="todayStreak" class="k-streak hidden" type="button"></button>
+      <button type="button" id="todayRisk" class="today-risk hidden" data-explain="risk"></button>
+    </div>
     <div class="k-wall">
       <div class="k-board"><div id="todaySpecial"></div></div>
       <div class="k-corner">
@@ -24,14 +28,8 @@
         <span class="k-freezer" aria-hidden="true"></span>
         <div class="k-door">
           <button id="todayAllFood" class="k-note" type="button"></button>
-          <button id="todayCookBtn" class="k-note k-cook hidden" type="button"><span data-t>Cook these</span></button>
           <ul id="todayUseFirst" class="k-magnets"></ul>
         </div>
-        <button id="todayShopBtn" class="k-flyer" type="button">
-          <span class="k-flyer-awning" aria-hidden="true"></span>
-          <svg class="ic" aria-hidden="true"><use href="img/icons/ui/basket.svg#i"/></svg>
-          <span data-t>Benji's shop</span>
-        </button>
       </div>
       <button id="todayPlayBtn" class="k-console" type="button" data-t-aria="Play a game" aria-label="Play a game">
         <span class="k-screen" aria-hidden="true"></span>

@@ -10,6 +10,7 @@ function removeItem(item, outcome) {
   if (outcome === "used") { settings.lastWin = Date.now(); saveSettings(); }
   if (outcome === "used" || outcome === "wasted") {
     if (!item.leftover) history.push({ name: item.name, date: todayStr(), outcome, d: daysLeft(item.expires), v: foodValue(item) });
+    if (outcome === "used" && !item.leftover && typeof noteNewSticker === "function") noteNewSticker(item.name);
     saveHistory();
     if (item.staple) {
       const list = stapleList();

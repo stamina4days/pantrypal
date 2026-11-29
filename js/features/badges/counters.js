@@ -18,11 +18,16 @@ function foodValue(item) {
   } catch (e) { return 0; }
 }
 
+/* Days in a row you've opened Benji's Kitchen. It's forgiving: miss one day and Benji covers it, once a week. */
 function updateStreak() {
   const s = settings.streak || { last: null, n: 0, best: 0 };
   const today = todayStr();
   if (s.last !== today) {
-    s.n = s.last === addDaysFrom(today, -1) ? s.n + 1 : 1;
+    const gap = s.last ? daysBetween(s.last, today) : 0;
+    const week = typeof recapWeekKey === "function" ? recapWeekKey() : today;
+    if (gap === 1) s.n += 1;
+    else if (gap === 2 && s.n && s.freeWeek !== week) { s.n += 1; s.freeWeek = week; s.covered = today; }
+    else s.n = 1;
     s.last = today;
     s.best = Math.max(s.best || 0, s.n);
     settings.streak = s;

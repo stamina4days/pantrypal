@@ -62,6 +62,7 @@ function pagesInit() {
   talkInit();
   homeScreenInit();
   staplesInit();
+  habitsInit();
   kitchenShareInit();
   syncInit();
   orderInit();
@@ -96,11 +97,11 @@ function afterSplash(choice, landing) {
     && (settings.tourEveryVisit || !settings.toured);
   if (autoTour) oneNudge("tour", true);
   if (!settings.onboarded) oneNudge("welcome", true);
+  updateStreak();
   renderAll();
   const shared = (landing || "").startsWith("#list=");
   importSharedList();
   importKitchenLink();
-  updateStreak();
   checkNewBadges();
   if (choice === "shop") return openShop();
   if (choice === "hats") return openHats();
