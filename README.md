@@ -10,6 +10,15 @@ A farmers market style: a striped awning across the top, price-tag food cards, f
 - **Every button opens its own page.** Pages slide in from the right with a striped awning in the color of their tab, and a Back button up top. Your phone's back button and swipe-back work too.
 - **Every page has an address,** so you can bookmark or share it. For example `#/recipe/shakshuka`, `#/cook/shakshuka`, `#/place/Fridge`, `#/collection/quick`, `#/plan/week`, `#/badges`, `#/tips`, `#/settings`.
 
+## New in version 11.28
+- **Five more cutscenes.** Big moments now get a short animated scene with sound, a Skip button, and a calm version for phones set to reduce motion:
+  - **Your first rescue:** Benji swings in wearing a cape and grabs the food before it hits the trash.
+  - **This week's goal:** coins rain into the jar until it overflows, and Benji pops up cheering.
+  - **Streaks of 7, 30, and 100 days:** a row of flames lights up one by one, and 30 and 100 days earn a trophy.
+  - **A new hat:** a fashion show, with Benji strutting down a runway under spotlights and camera flashes. Wear it now with one tap.
+  - **Sunday recap:** the curtains open on Benji's easel with what you saved this week, then See my week opens the full recap.
+- **Benji's movies.** Watch any scene you've seen again, plus the intro, from Settings, Search, or `#/movies`. The code is in `js/features/cutscenes/cutscenes.js` and `css/components/cutscenes.css`.
+
 ## New in version 11.27
 - **An intro cutscene.** The first time someone opens Benji's Kitchen, it's night and the shop is shut. Benji walks up the street with a crate of groceries, snaps his fingers, and the shutter rolls up. The lamp, the sign, and the sun come on, he leaps into the shop window, and the food flies out of his crate onto the shelves. Then the terms notice slides in underneath. It has sound effects (after the first tap), a Skip button, and a short, calm fade for phones set to reduce motion. Watch it again from Settings, Search, or `#/intro`. The code is in `js/features/intro/intro.js` and `css/components/intro.css`.
 
