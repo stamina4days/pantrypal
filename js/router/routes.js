@@ -101,6 +101,7 @@ const DEEP_LINKS = [
   [/^search$/, () => openSearch()],
   [/^benji\/hats$/, () => openHats()],
   [/^tour$/, () => { setTimeout(startTour, 300); }],
+  [/^intro$/, () => { setTimeout(() => Intro.replay(), 300); }],
   [/^play$/, () => openPlay()],
   [/^music$/, () => openMusic()],
   [/^play\/fridge-sort$/, () => openSort()],
