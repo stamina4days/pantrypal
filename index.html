@@ -23,7 +23,7 @@
 <script>
 /* Runs first. After an update, clear the old offline copy so old and new files never mix. Bump BUILD with every release. */
 (function () {
-  var BUILD = "11.27";
+  var BUILD = "11.28";
   try {
     if (localStorage.getItem("pantrypal.fast")) document.documentElement.classList.add("fast");
     try { var st = JSON.parse(localStorage.getItem("pantrypal.settings.v1") || "{}"); var ts = st.textSize || (st.largeText ? "large" : ""); if (ts && ts !== "normal") document.documentElement.classList.add("text-" + ts); } catch (e2) {}
@@ -121,6 +121,7 @@
 <link rel="stylesheet" href="css/components/money.css">
 <link rel="stylesheet" href="css/components/habits.css">
 <link rel="stylesheet" href="css/components/intro.css">
+<link rel="stylesheet" href="css/components/cutscenes.css">
 <link rel="stylesheet" href="css/screens/hats.css">
 <link rel="stylesheet" href="css/components/hatfun.css">
 <link rel="stylesheet" href="css/components/sync.css">
@@ -286,6 +287,7 @@
 <script src="js/features/tour/tour.js" defer></script>
 <script src="js/features/habits/habits.js" defer></script>
 <script src="js/features/intro/intro.js" defer></script>
+<script src="js/features/cutscenes/cutscenes.js" defer></script>
 <script src="js/screens/food/food.js" defer></script>
 <script src="js/screens/item/item.js" defer></script>
 <script src="js/screens/quick/quick.js" defer></script>
