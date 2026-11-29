@@ -63,6 +63,7 @@ function pagesInit() {
   homeScreenInit();
   staplesInit();
   habitsInit();
+  if (typeof Intro !== "undefined") Intro.init();
   kitchenShareInit();
   syncInit();
   orderInit();
