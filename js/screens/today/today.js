@@ -19,17 +19,24 @@ function palTodayHtml() {
   const urgent = items.filter(i => { const d = dl(i); return d !== null && d >= 0 && d <= 1; }).sort((a, b) => dl(a) - dl(b));
   if (urgent.length) {
     const it = urgent[0];
-    return palBubble("hungry", dl(it) === 0 ? t("Your {name} needs eating today. Tonight's pick can help.", { name: it.name })
-      : t("Your {name} has one day left. Tonight's pick can help.", { name: it.name }), []);
+    return palBubble("hungry", dl(it) === 0 ? t("Today's the last day for your {name}. The chalkboard has a recipe to save it.", { name: it.name.toLowerCase() })
+      : t("Your {name} has one day left. The chalkboard has a recipe to save it.", { name: it.name.toLowerCase() }), []);
   }
+  const fresh = settings.newStickers || [];
+  if (fresh.length) return palBubble("cheer", tn(fresh.length, "You earned a new sticker for your book: {name}!", "You earned {n} new stickers for your book!", { name: stickerLabel(fresh[0]) }),
+    [{ attrs: 'data-pal="stickers" class="primary"', label: t("See my stickers") }]);
+  if (eveningDue()) return palBubble("wink", t("Got 10 seconds? Help me check what's still in the fridge."),
+    [{ attrs: 'data-pal="evening" class="primary"', label: t("Quick check") }]);
   const savedWeek = history.filter(h => h.outcome === "used" && h.date >= addDaysFrom(todayStr(), -7)).length;
   if (settings.lastWin && Date.now() - settings.lastWin < 3 * 3600 * 1000 && savedWeek)
     return palBubble("proud", tn(savedWeek, "Look at you go! 1 thing saved from the trash this week.", "Look at you go! {n} things saved from the trash this week."), []);
   if (typeof palHatLine === "function" && oneNudge("hats", (settings.visits || 0) >= 6 && settings.visits % 10 === 6))
     return palBubble("wink", palYou(palHatLine()), [{ attrs: 'data-go-hats class="primary"', label: t("See my hats") }]);
   const day = Math.floor(Date.now() / 86400000);
-  const lines = [palYou(palDaily(palTimeOfDay())), palYou(palDaily(palSeason())), t("Everything in here is fresh and happy.")];
-  return palBubble(day % 2 ? "wink" : "happy", lines[day % lines.length] || lines[2], []);
+  // Only say everything's fresh when nothing is close to its date
+  const allFresh = !items.some(i => { const d = dl(i); return d !== null && d <= 3; });
+  const lines = [palYou(palDaily(palTimeOfDay())), palYou(palDaily(palSeason())), allFresh ? t("Everything in here is fresh and happy.") : palYou(palDaily(palTimeOfDay()))];
+  return palBubble(day % 2 ? "wink" : "happy", lines[day % lines.length] || lines[0], []);
 }
 
 function renderToday() {
@@ -53,18 +60,18 @@ function renderToday() {
       : n ? tn(n, "1 recipe with nothing to buy", "{n} recipes with nothing to buy") : t("Recipes that need just one thing");
   }
   $("#todayAllFood").textContent = items.length ? tn(items.length, "All 1 food", "All {n} foods") : t("Empty! Fill me up");
-  const expiring = items.some(i => { const d = daysLeft(i.expires); return d !== null && d >= 0 && d <= RESCUE_DAYS && !i.leftover; });
-  $("#todayCookBtn").classList.toggle("hidden", !expiring);
-  $("#todayAllFood").classList.toggle("hidden", expiring);
 
-  // The jar on the shelf fills up with the food you saved this month
-  const since = addDaysFrom(todayStr(), -30);
-  const saved = history.filter(h => h.outcome === "used" && h.date >= since && (h.d === null || h.d >= 0)).length;
-  const fill = Math.min(100, Math.round(saved / 20 * 100));
+  // The jar on the shelf fills toward this week's savings goal
+  const saved = weekSaved(), goal = weekGoal();
+  const fill = Math.min(100, Math.round(saved / goal * 100));
   const jar = $("#todayJar");
-  jar.setAttribute("aria-label", saved ? tn(saved, "Your jar: 1 food saved this month", "Your jar: {n} foods saved this month") : t("Your jar is empty. Use food in time to fill it."));
-  jar.innerHTML = `<span class="k-lid" aria-hidden="true"></span><span class="k-glass" aria-hidden="true"><span class="k-fill" style="height:${fill}%"></span><span class="k-count">${saved}</span></span>
-    <span class="k-label">${esc(t("Your jar"))}</span>`;
+  const dollars = "$" + Math.floor(saved);
+  jar.classList.toggle("has-new", !!(settings.newStickers || []).length);
+  jar.setAttribute("aria-label", t("Your jar: {saved} of your {goal} goal this week. Tap for your sticker book.", { saved: fmtMoney(saved), goal: fmtMoney(goal) }));
+  jar.innerHTML = `<span class="k-lid" aria-hidden="true"></span><span class="k-glass" aria-hidden="true"><span class="k-fill" style="height:${fill}%"></span><span class="k-count">${esc(dollars)}</span></span>
+    <span class="k-label">${esc(t("of {goal}", { goal: "$" + goal }))}</span>`;
+  renderStreak();
+  goalCheer();
 
   // The hat on the peg is the one Benji wears, or the hat for the season
   const ha = $("#todayHatArt");
@@ -107,9 +114,8 @@ function fitToday() {
 
 function todayInit() {
   $("#todayAllFood").addEventListener("click", () => (typeof Motion !== "undefined" ? Motion.fridge(() => showTab("pantry")) : showTab("pantry")));
-  $("#todayJar").addEventListener("click", () => showTab("stats"));
+  $("#todayJar").addEventListener("click", openJar);
   $("#todayAddBtn").addEventListener("click", () => openItem());
-  $("#todayCookBtn").addEventListener("click", () => openCollection("rescue"));
   $("#todayCanCook").addEventListener("click", () => openCollection("cook-now"));
   $("#todayScanBtn").addEventListener("click", () => { openItem(null); openScanner(); });
   if (typeof talkSupported === "function" && talkSupported()) {

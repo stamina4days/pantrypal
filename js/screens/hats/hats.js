@@ -64,6 +64,7 @@ function renderHats() {
 }
 
 function hatsInit() {
+  $("#htShopBtn").addEventListener("click", () => { $("#hatsPage").close(); openShop(); });
   $("#hatsPage").addEventListener("click", e => {
     if (e.target.closest("[data-go-play]")) { $("#hatsPage").close(); openPlay(); return; }
     if (e.target.closest("[data-go-booth]")) { $("#hatsPage").close(); openBooth(); return; }
