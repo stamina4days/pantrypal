@@ -48,6 +48,7 @@ function goalCheer() {
   if (weekSaved() < weekGoal() || settings.goalWeek === week) return;
   settings.goalWeek = week;
   saveSettings();
+  if (typeof Scenes !== "undefined") { setTimeout(() => Scenes.play("goal", { saved: weekSaved(), goal: weekGoal() }), 600); return; }
   setTimeout(() => {
     if (typeof confetti === "function") confetti();
     sfx("ding");
