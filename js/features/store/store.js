@@ -8,7 +8,9 @@
 const STORE_KEY = { kty: "EC", crv: "P-256", x: "5z8CcvyxM9MEFoptnk7mZz33DZzmIp-1ermfgHGN8P8", y: "mkWjxpCTM4Yf1AtFNA56VgENiLJ8kzWUtnUhY0my9Xk" };
 
 /* Anything a code can unlock: the shop items, plus each tip jar amount. */
-const storeItem = id => STORE_ITEMS.find(x => x.id === id)
+/* Not in the shop: passes we hand out ourselves, made for one phone's shop ID like any other code. */
+const HIDDEN_ITEMS = [{ id: "movies", kind: "pass", name: "Benji's movies pass" }];
+const storeItem = id => STORE_ITEMS.find(x => x.id === id) || HIDDEN_ITEMS.find(x => x.id === id)
   || STORE_ITEMS.filter(x => x.tiers).flatMap(x => x.tiers.map(tr => ({ ...tr, kind: "tip", name: x.name }))).find(x => x.id === id);
 /* What the Everything bundle unlocks: every item except the bundle itself, tips, and free items. */
 const BUNDLE_HAS = () => STORE_ITEMS.filter(x => x.kind !== "bundle" && x.kind !== "tip" && !x.free).map(x => x.id);
@@ -72,13 +74,13 @@ async function redeemCode(raw) {
   // The thank-you below already mentions the Supporter badge, so don't celebrate it twice
   if (it.kind === "tip" && Array.isArray(settings.badges) && !settings.badges.includes("supporter")) settings.badges = [...settings.badges, "supporter"];
   saveSettings();
-  toast(it.kind === "tip" ? (!wasSupporter ? t("Thank you for the tip! Benji's sprout turned gold, and you earned the Supporter badge.")
+  toast(it.kind === "pass" ? t("Unlocked every one of Benji's movies! Find them in Settings.") : it.kind === "tip" ? (!wasSupporter ? t("Thank you for the tip! Benji's sprout turned gold, and you earned the Supporter badge.")
       : benjiGoldStage() > wasStage ? t("Thank you! Benji's golden sprout just grew.") : t("Thank you for another tip! You're the best."))
     : it.kind === "bundle" ? t("Unlocked everything in Benji's shop! Thank you for supporting Benji's Kitchen.")
     : t("Unlocked the {item}! Thank you for supporting Benji's Kitchen.", { item: t(it.name) }));
   if (typeof applyKitchenTheme === "function") applyKitchenTheme();
   if (typeof Radio !== "undefined") Radio.render();
-  if (typeof unboxMoment === "function" && it.kind !== "tip") unboxMoment(it);
+  if (typeof unboxMoment === "function" && it.kind !== "tip" && it.kind !== "pass") unboxMoment(it);
   else { if (typeof confetti === "function") confetti(); sfx("cheer"); buzz([10, 50, 10, 50, 20]); }
   renderShop();
   if ($("#hatsPage") && $("#hatsPage").open) renderHats();
