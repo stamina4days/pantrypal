@@ -10,6 +10,14 @@ A farmers market style: a striped awning across the top, price-tag food cards, f
 - **Every button opens its own page.** Pages slide in from the right with a striped awning in the color of their tab, and a Back button up top. Your phone's back button and swipe-back work too.
 - **Every page has an address,** so you can bookmark or share it. For example `#/recipe/shakshuka`, `#/cook/shakshuka`, `#/place/Fridge`, `#/collection/quick`, `#/plan/week`, `#/badges`, `#/tips`, `#/settings`.
 
+## New in version 11.26
+- **Today's mission.** When a food is about to go bad, the chalkboard on Today becomes a mission: "Save your bananas," with one recipe and a Cook it button. Cook it, or use the food, and Benji celebrates.
+- **A weekly goal in the jar.** The jar on the shelf now fills toward a savings goal for the week ($10 to start), counted from the food you use in time. Tap the jar to change the goal.
+- **A forgiving streak.** A little flame on Today counts the days in a row you've opened Benji's Kitchen. Miss one day and Benji covers for you, once a week.
+- **The sticker book.** Every food you use before its date earns its sticker, with a gold ring for foods saved on their last day, and each season has a set of six to collect. It's in your jar (`#/jar`) and in Search.
+- **The evening check.** After 5 PM, Benji may ask for 10 seconds to check a few foods, one tap each: Still have it, Used it, or Tossed it. It's also in Search (`#/evening-check`).
+- **Benji's shop moved off the fridge.** It's now at the top of Benji's hats and in Settings, so the fridge is all food. The fridge shows up to four foods to eat first.
+
 ## New in version 11.25
 - **No more loading your whole kitchen.** Setup now asks only about the fresh food in your fridge that could go bad this week, with a tap for when you last shopped, so the dates start in the right place. No amounts and no typed dates.
 - **Kitchen staples.** Tell Benji once which staples you keep, like salt, spices, rice, pasta, canned tomatoes, broth, and garlic, and he counts them as on hand for every recipe. There's nothing to track. When you run out, tap Out of it on the recipe or on the Kitchen staples page (in Settings and Search, or `#/staples`), and it goes on your shopping list. Checking it off with I bought these puts it back on hand.
