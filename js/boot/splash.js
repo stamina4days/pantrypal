@@ -15,6 +15,24 @@ const Splash = (() => {
   let lineTimer = null, started = 0, lineIdx = 0;
   const el = () => document.getElementById("splash");
 
+  /* The shop front: the marquee sign and the lit window with Benji behind the counter.
+     The intro cutscene (js/features/intro/intro.js) draws the same shop, so it can open it up. */
+  const benji = (mood, pose) => palSVG(mood, 132, { pose });
+  const food = f => `<img src="img/food/${f}.svg" alt="">`;
+  const crate = foods => `<span class="sf-crate" aria-hidden="true">${foods.map(food).join("")}</span>`;
+  const shelf = (side, foods) => `<span class="sf-shelf sf-shelf-${side}" aria-hidden="true">${foods.map(food).join("")}</span>`;
+  const front = (hello, mood = "happy", pose = "wave") => `<div class="sf-sign"><h1 class="splash-name" id="smTitle">Benji's Kitchen</h1></div>
+      <div class="sf-front">
+        <div class="sf-window">
+          <span class="sf-lamp" aria-hidden="true"></span>
+          ${shelf("l", ["jar", "honey", "flour"])}${shelf("r", ["milk", "cheese", "egg"])}
+          <p class="sm-hello">${esc(hello)}</p>
+          <div class="sm-benji">${benji(mood, pose)}</div>
+          <span class="sf-glass" aria-hidden="true"></span>
+        </div>
+        <div class="sf-counter">${crate(["apple", "carrot", "tomato"])}${crate(["banana", "bread", "lemon"])}</div>
+      </div>`;
+
   function start() {
     const s = el(); if (!s) return;
     started = Date.now();
@@ -80,27 +98,11 @@ const Splash = (() => {
     const coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
     const focusFirst = sel => { if (!coarse) setTimeout(() => { const g = stage.querySelector(sel); if (g) g.focus(); }, 60); };
     return new Promise(done => {
-      const benji = (mood, pose) => palSVG(mood, 132, { pose });
       // Benji waves and says his hello word by word
       const greet = () => { if (typeof Motion !== "undefined") Motion.greet(stage.querySelector(".sm-benji .pal"), stage.querySelector(".sm-hello")); };
       // The shop front behind every start screen: the striped awning, the brick wall, and a sidewalk
       s.classList.add("shopfront");
       if (!s.querySelector(".sf-street")) s.insertAdjacentHTML("beforeend", `<div class="sf-street" aria-hidden="true"></div>`);
-      const food = f => `<img src="img/food/${f}.svg" alt="">`;
-      const crate = foods => `<span class="sf-crate" aria-hidden="true">${foods.map(food).join("")}</span>`;
-      const shelf = (side, foods) => `<span class="sf-shelf sf-shelf-${side}" aria-hidden="true">${foods.map(food).join("")}</span>`;
-      /* The marquee sign and the lit window with Benji behind the counter */
-      const front = (hello, mood = "happy", pose = "wave") => `<div class="sf-sign"><h1 class="splash-name" id="smTitle">Benji's Kitchen</h1></div>
-          <div class="sf-front">
-            <div class="sf-window">
-              <span class="sf-lamp" aria-hidden="true"></span>
-              ${shelf("l", ["jar", "honey", "flour"])}${shelf("r", ["milk", "cheese", "egg"])}
-              <p class="sm-hello">${esc(hello)}</p>
-              <div class="sm-benji">${benji(mood, pose)}</div>
-              <span class="sf-glass" aria-hidden="true"></span>
-            </div>
-            <div class="sf-counter">${crate(["apple", "carrot", "tomato"])}${crate(["banana", "bread", "lemon"])}</div>
-          </div>`;
       /* "Play music while you cook?" asked once, so sound never starts by surprise. The tap on Yes starts the music. */
       const hasRadio = typeof Radio !== "undefined" && Radio.answer;
       const needMusic = () => hasRadio && !Radio.asked();
@@ -118,7 +120,7 @@ const Splash = (() => {
       const notice = (hello, inner, mood, pose) => {
         s.classList.add("sf-first");
         stage.innerHTML = front(hello, mood, pose) + inner;
-        greet();
+        if (!introNow) greet();
       };
       /* The first time (and after the terms change): read the terms, tick the box, then go on */
       const showTerms = () => {
@@ -166,7 +168,7 @@ const Splash = (() => {
           if (typeof sfx === "function") sfx("pop");
           needName ? showName(false) : showMenu();
         });
-        focusFirst("#smTermsLink");
+        if (!introNow) focusFirst("#smTermsLink");
       };
       /* Leaving the first time screens: say hello, ask about music once, then open the app */
       const goIn = hello => {
@@ -258,7 +260,16 @@ const Splash = (() => {
         if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
         else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
       });
+      // The very first visit: the intro cutscene opens the shop, then the terms notice slides in under it
+      const deep = location.hash.length > 2 && !/^#\/?(today)?$/.test(location.hash);
+      let introNow = needTerms && !settings.onboarded && !settings.introSeen && !deep && typeof Intro !== "undefined";
       needTerms ? showTerms() : needName ? showName(false) : showMenu();
+      if (introNow) Intro.play(s).then(() => {
+        introNow = false;
+        settings.introSeen = true; saveSettings();
+        greet();
+        focusFirst("#smTermsLink");
+      });
     });
   }
   function fail(err) {
@@ -278,5 +289,5 @@ const Splash = (() => {
     if (c) c.innerHTML = `<button class="primary" onclick="location.reload()">${esc(t("Try again"))}</button>`;
     console.error(err);
   }
-  return { start, progress, progressAll, menu, finish, fail };
+  return { start, progress, progressAll, menu, finish, fail, front };
 })();

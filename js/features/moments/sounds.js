@@ -34,7 +34,12 @@ const SFX = {
   thunk: c => { tone(c, { f1: 160, f2: 60, dur: 0.18, type: "triangle", vol: 0.35 }); noise(c, { dur: 0.06, vol: 0.12, freq: 900 }); },
   rip: c => { noise(c, { dur: 0.22, vol: 0.18, freq: 3200 }); noise(c, { dur: 0.12, vol: 0.12, freq: 1800, at: 0.08 }); },
   tick: c => tone(c, { f1: 1800, dur: 0.03, type: "square", vol: 0.04 }),
-  cheer: c => [523, 659, 784, 1046].forEach((f, i) => tone(c, { f1: f, dur: 0.18, vol: 0.1, at: i * 0.08 }))
+  cheer: c => [523, 659, 784, 1046].forEach((f, i) => tone(c, { f1: f, dur: 0.18, vol: 0.1, at: i * 0.08 })),
+  // For the intro: footsteps, the shop shutter rolling up, a light switch, and a big jump
+  step: c => noise(c, { dur: 0.05, vol: 0.09, freq: 500 }),
+  rattle: c => { for (let i = 0; i < 9; i++) noise(c, { dur: 0.07, vol: 0.13 - i * 0.008, freq: 2400 + (i % 2) * 900, at: i * 0.085 }); },
+  click: c => { tone(c, { f1: 2400, dur: 0.02, type: "square", vol: 0.05 }); tone(c, { f1: 1200, dur: 0.03, type: "square", vol: 0.04, at: 0.03 }); },
+  whoosh: c => { tone(c, { f1: 220, f2: 880, dur: 0.35, type: "triangle", vol: 0.1 }); noise(c, { dur: 0.3, vol: 0.06, freq: 1400 }); }
 };
 function sfx(name) {
   if (!sfxOn() || !SFX[name]) return;
