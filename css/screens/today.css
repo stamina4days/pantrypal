@@ -98,6 +98,7 @@ body .top-actions .icon-btn { width: 44px; height: 44px; min-width: 44px; min-he
 .k-magnets li:nth-child(1) { transform: rotate(-7deg); }
 .k-magnets li:nth-child(2) { transform: rotate(6deg) translateY(6px); }
 .k-magnets li:nth-child(3) { transform: rotate(-3deg) translateX(14px); }
+.k-magnets li:nth-child(4) { transform: rotate(5deg) translateY(4px); }
 .k-magnet { display: flex; flex-direction: column; align-items: center; min-width: 44px; min-height: 44px; text-decoration: none; color: #233A31; }
 .k-mag-art, .k-magnet img, .k-magnet .food-emoji { width: 42px; height: 42px; flex: none; font-size: 30px; line-height: 42px; text-align: center; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .25)); }
 .k-magnet .k-when { margin-top: -6px; position: relative; }
@@ -127,18 +128,7 @@ body .top-actions .icon-btn { width: 44px; height: 44px; min-width: 44px; min-he
   @keyframes kBlink { 0%, 88%, 100% { background: #22382B; } 94% { background: #7CCB7E; } }
 }
 
-/* A flyer for Benji's shop, stuck to the bottom of the fridge door with a magnet */
-.k-flyer { position: absolute; left: 10px; right: 28px; bottom: 12px; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  min-height: 0; padding: 14px 6px 7px; border: 2px dashed #C43820; border-radius: 6px; background: #FFF3DC; color: #8E2412;
-  font-weight: 900; font-size: .85rem; line-height: 1.1; text-align: center; transform: rotate(3deg); box-shadow: 0 3px 0 rgba(0, 0, 0, .18); cursor: pointer; }
-.k-flyer::before { content: ""; position: absolute; top: -7px; left: 50%; margin-left: -8px; width: 16px; height: 16px; border-radius: 50%; z-index: 2;
-  background: #2E8FC7; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
-.k-flyer-awning { position: absolute; left: 0; right: 0; top: 0; height: 9px;
-  border-radius: 4px 4px 0 0; background: repeating-linear-gradient(90deg, #E5482F 0 10px, #FFF3DC 10px 20px); border-bottom: 1px solid rgba(0, 0, 0, .12); }
-.k-flyer .ic { width: 26px; height: 26px; margin: 0; color: #C43820; }
-.k-flyer:active { transform: rotate(3deg) translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .18); }
-.k-flyer:focus-visible { outline: 3px solid #2E8FC7; outline-offset: 2px; }
-.k-fridge .k-door { padding-bottom: 74px; }
+
 
 /* ---------- the floor ---------- */
 .k-floor { flex: none; position: sticky; bottom: var(--tabbar-h, 76px); z-index: 4; display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; background: var(--k-floor); }
@@ -191,13 +181,11 @@ body .top-actions .icon-btn { width: 44px; height: 44px; min-width: 44px; min-he
 #tab-today .kitchen.fit2 .k-board .cb-meta { display: none; }
 .kitchen.fit2 .k-hat-art svg { width: 54px; height: 42px; }
 .kitchen.fit2 .k-glass { width: 40px; height: 46px; }
-.kitchen.fit3 .k-flyer { padding: 10px 4px 5px; font-size: .78rem; }
-.kitchen.fit3 .k-flyer .ic { display: none; }
-.kitchen.fit3 .k-fridge .k-door { padding-bottom: 50px; }
 .kitchen.fit3 .k-fridge { min-height: 0; }
 .kitchen.fit3 .k-benji .pal-tap { min-height: 54px; }
 .kitchen.fit3 .k-cc-words strong { font-size: 1rem; }
 .kitchen.fit3 .k-room { padding-top: 8px; }
-.kitchen.fit3 .k-magnets li:nth-child(3) { display: none; }
+.kitchen.fit3 .k-magnets li:nth-child(n+3) { display: none; }
+.kitchen.fit2 .k-magnets li:nth-child(4) { display: none; }
 /* The last step: the wall and the room shrink together until everything fits above Add food */
 .kitchen.fit4 .k-wall, .kitchen.fit4 .k-room { zoom: var(--kfit, 1); }
