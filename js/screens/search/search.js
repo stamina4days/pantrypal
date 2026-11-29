@@ -35,6 +35,7 @@ const SEARCH_ACTIONS = [
   { name: "Kitchen staples", icon: "jar", words: "staples basics always have pantry salt rice spices out of ran out", run: () => openStaples() },
   { name: "Put Benji on your home screen", icon: "phone", words: "install home screen app icon", run: () => openHomeScreen() },
   { name: "Benji's hats", icon: "hat", words: "hat hats benji outfit dress costume turkey crown closet wizard propeller graduation sweatband game prize", run: () => openHats() },
+  { name: "Benji's movies", icon: "star", words: "movies cutscenes scenes watch again rescue goal streak fashion show hat recap", run: () => Scenes.openMovies() },
   { name: "Watch the intro", icon: "star", words: "intro opening movie cutscene story video watch again benji opens shop", run: () => Intro.replay() },
   { name: "Take the tour", icon: "signpost", words: "tour tutorial guide walkthrough intro start how what is this", run: () => startTour() },
   { name: "Send feedback", icon: "mail", words: "feedback bug problem report idea suggestion contact email broken", run: () => sendFeedback() },
