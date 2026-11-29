@@ -11,6 +11,7 @@ function removeItem(item, outcome) {
   if (outcome === "used" || outcome === "wasted") {
     if (!item.leftover) history.push({ name: item.name, date: todayStr(), outcome, d: daysLeft(item.expires), v: foodValue(item) });
     if (outcome === "used" && !item.leftover && typeof noteNewSticker === "function") noteNewSticker(item.name);
+    if (outcome === "used" && !item.leftover && typeof Scenes !== "undefined") Scenes.checkRescue(item, daysLeft(item.expires));
     saveHistory();
     if (item.staple) {
       const list = stapleList();

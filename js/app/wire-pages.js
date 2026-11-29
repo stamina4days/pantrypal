@@ -64,6 +64,7 @@ function pagesInit() {
   staplesInit();
   habitsInit();
   if (typeof Intro !== "undefined") Intro.init();
+  if (typeof Scenes !== "undefined") Scenes.init();
   kitchenShareInit();
   syncInit();
   orderInit();
@@ -112,5 +113,15 @@ function afterSplash(choice, landing) {
   if (!settings.onboarded) return openOnboarding("first");
   const deep = landing && landing.length > 2 && !/^#\/?(today)?$/.test(landing);
   if (autoTour && !deep) setTimeout(startTour, 350);
-  else if (!deep && (!choice || choice === "start") && typeof recapDue === "function" && recapDue() && oneNudge("recap", true)) setTimeout(openRecap, 600);
+  else if (!deep && (!choice || choice === "start") && typeof recapDue === "function" && recapDue() && oneNudge("recap", true)) setTimeout(recapScene, 600);
+  // 7, 30, and 100 days in a row each get their scene, once
+  if (!autoTour && typeof Scenes !== "undefined") setTimeout(Scenes.checkStreak, 1400);
+}
+
+/* Sunday: the curtains open on Benji's easel, then the recap page if you want it */
+function recapScene() {
+  if (typeof Scenes === "undefined") return openRecap();
+  settings.recapSeen = recapWeekKey(); saveSettings();
+  const r = recapData();
+  Scenes.play("recap", { saved: r.saved, used: r.used, foods: r.foods });
 }
