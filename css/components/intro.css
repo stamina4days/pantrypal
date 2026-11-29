@@ -1,0 +1,85 @@
+/* The intro cutscene: Benji opens his shop. It plays on the start screen's shop front (css/screens/splash.css). */
+
+/* While it plays, the terms notice and the menu signs wait out of sight, keeping their space so nothing jumps */
+.in-run { overflow: hidden !important; }
+.in-run .sf-form, .in-run .sm-menu, .in-run .sm-rename, .in-run .sm-hello { visibility: hidden; }
+.in-reveal .sf-form, .in-reveal .sm-menu { animation: in-paper .6s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes in-paper { from { opacity: 0; transform: translateY(46px) rotate(-1.5deg); } }
+
+/* Night: everything dim and blue until the sun comes up */
+/* The sky tints the whole street, the shop included, the way moonlight would. The walker sits above it with his own shade. */
+.in-run .sf-sign { transition: filter 1.8s ease; }
+.in-sky { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 1; transition: opacity 2.4s ease; mix-blend-mode: multiply;
+  background: linear-gradient(#26305E, #343C78 55%, #4A4078); }
+.in-run:not(.in-night) .in-sky { opacity: 0; }
+/* The two lanterns by the sign glow through the night */
+.in-glow { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity 2s ease;
+  background:
+    radial-gradient(circle at calc(max(4px, 50% - 202px) + 14px) 140px, rgba(255, 200, 100, .55), rgba(255, 190, 90, .18) 30px, transparent 62px),
+    radial-gradient(circle at calc(100% - max(4px, 50% - 202px) - 14px) 140px, rgba(255, 200, 100, .55), rgba(255, 190, 90, .18) 30px, transparent 62px); }
+.in-run:not(.in-night) .in-glow { opacity: 0; }
+.in-dawn { position: absolute; inset: 0; opacity: 0; background: radial-gradient(130% 55% at 50% 100%, rgba(255, 168, 92, .85), rgba(255, 120, 90, .25) 55%, transparent 80%); }
+.in-run:not(.in-night) .in-dawn { animation: in-dawn 1.2s ease forwards; }
+@keyframes in-dawn { to { opacity: 1; } }
+
+/* The shutter, rolled down over the window with a Closed sign */
+.in-shutter { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center;
+  background: repeating-linear-gradient(#A3ACB1 0 9px, #808A90 9px 11px, #BCC4C8 11px 12px);
+  border-bottom: 7px solid #59626A; transition: transform 1s cubic-bezier(.6, -.08, .3, 1.04); }
+.in-shutter::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 34px; height: 6px; margin-left: -17px; border-radius: 3px; background: #3E464C; }
+.in-run:not(.in-shut) .in-shutter { transform: translateY(-104%); }
+.in-closed { font-family: var(--hand); font-weight: 700; font-size: 1.15rem; color: #3A2818; background: #F3E5CF; padding: 0 12px;
+  border: 2px solid #6E4524; border-radius: 4px; transform: rotate(-4deg); box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+
+/* The lamp in the window, off until Benji's shop opens */
+.in-run .sf-lamp::after { transition: opacity .2s; }
+.in-lamp-off .sf-lamp::after { opacity: 0; }
+
+/* The sign: dark, then it flickers on and the bulbs light up */
+.in-sign-off .sf-sign { filter: brightness(.6) saturate(.6); }
+.in-sign-off .splash-name { color: #6A5536; text-shadow: 0 3px 0 #2A1C14; }
+.in-sign-off .sf-sign::before { opacity: .18; }
+.in-sign-on .splash-name { animation: in-flicker .9s linear both; }
+.in-sign-on .sf-sign::before { animation: in-bulbs .9s ease both; }
+@keyframes in-flicker { 0% { opacity: .25; } 8% { opacity: 1; } 16% { opacity: .3; } 30% { opacity: 1; } 40% { opacity: .55; } 52%, 100% { opacity: 1; } }
+@keyframes in-bulbs { 0%, 30% { opacity: .18; } 100% { opacity: 1; } }
+
+/* Benji behind the counter appears when he lands; the food appears as it lands */
+.in-run .sm-benji { transition: opacity .15s, scale .5s cubic-bezier(.3, 1.8, .5, 1); }
+.in-away .sm-benji { opacity: 0; scale: .4; }
+.in-empty .sf-shelf img, .in-empty .sf-crate img { scale: 0; }
+.in-run .sf-shelf img.in-got, .in-run .sf-crate img.in-got { scale: 1; transition: scale .35s cubic-bezier(.3, 1.7, .5, 1); }
+
+/* Benji walking up the street with his crate */
+.in-walk { position: fixed; left: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 3; width: 140px; height: 118px; pointer-events: none;
+  transform: translateX(-170px); }
+.in-benji { position: absolute; left: 0; bottom: 0; width: 84px; transform-origin: 50% 55%; transition: filter 1.8s;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .2)); }
+.in-benji .pal { display: block; width: 84px; height: 112px; }
+.in-crate { position: absolute; left: 44px; bottom: 26px; width: 78px; height: auto; transition: filter 1.8s; }
+.in-night .in-benji, .in-night .in-crate { filter: brightness(.6) saturate(.6) drop-shadow(0 4px 0 rgba(0, 0, 0, .2)); }
+.in-walking .in-benji .pal, .in-walking .in-crate { animation: in-bob .34s ease-in-out infinite alternate; }
+@keyframes in-bob { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-7px) rotate(4deg); } }
+.in-hop .pal, .pal.in-hop { animation: in-hop .5s cubic-bezier(.3, 1.6, .5, 1) 2; transform-origin: 50% 100%; }
+@keyframes in-hop { 50% { transform: translateY(-14px) scale(1.05); } }
+
+/* Groceries flying from the crate to the shelves */
+.in-fly { position: fixed; left: 0; top: 0; z-index: 7; width: 30px; height: 30px; pointer-events: none; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .2)); }
+
+/* Skip */
+.in-skip { position: fixed; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 8; display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; padding: 6px 16px; border: 0; border-radius: 999px; background: rgba(20, 14, 10, .68); color: #FFF3DC;
+  font-weight: 900; font-size: 1rem; box-shadow: none; }
+.in-skip .ic { width: 18px; height: 18px; margin: 0; }
+.in-skip:focus-visible { outline: 3px solid #FFD55E; outline-offset: 3px; }
+
+/* Reduce motion: no walking or flying, just a calm fade from night to morning */
+.in-calm .in-shutter { transition: opacity 1.4s ease; }
+.in-calm.in-run:not(.in-shut) .in-shutter { transform: none; opacity: 0; }
+.in-calm .sm-benji { transition: opacity 1.4s ease; }
+.in-calm.in-away .sm-benji { scale: 1; }
+.in-calm .splash-name, .in-calm .sf-sign::before { transition: opacity 1.4s, color 1.4s; animation: none; }
+
+/* Watching it again from Settings: the same shop, over the app */
+.splash.in-replay { z-index: 1500; }
+.in-replay .sm-menu { margin-top: 30px; }
