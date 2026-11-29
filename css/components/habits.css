@@ -1,0 +1,82 @@
+/* Small wins: the streak pill, today's mission, the weekly jar goal, the sticker book, and the evening check */
+
+/* The top of Today: the streak and the money at risk, side by side */
+.k-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 14px 10px; }
+.k-top .today-risk { margin: 0; }
+.k-top:not(:has(button:not(.hidden))) { display: none; }
+.k-streak { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 3px 10px 3px 6px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #FFFDF6; color: #7A3A10; box-shadow: 0 2px 0 rgba(0, 0, 0, .2); font-size: .8rem; font-weight: 900; line-height: 1.2; }
+.k-streak.hidden { display: none; }
+.k-flame { width: 18px; height: 18px; flex: none; }
+
+/* Today's mission on the chalkboard */
+#tab-today .k-board .chalkboard.mission .cb-row { align-items: center; }
+#tab-today .k-board .chalkboard.mission .cb-text { flex: 1; }
+#tab-today .k-board .chalkboard.mission { margin-bottom: 10px; }
+/* "Cook it" hangs off the bottom corner of the board like a tag, so the words get the full width */
+.cb-go { position: absolute; right: -8px; bottom: -14px; z-index: 1; padding: 4px 10px; border-radius: 999px; background: #FFC94D; color: #2A1E08;
+  font-weight: 900; font-size: .78rem; white-space: nowrap; transform: rotate(5deg); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+.cb-star { position: absolute; top: -12px; right: -10px; width: 30px; height: 30px; background: #FFC94D;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+#tab-today .k-board .chalkboard.mission.done { background: #1F4A30; }
+@media (prefers-reduced-motion: no-preference) {
+  .chalkboard.mission.done .cb-star { animation: cb-twinkle 1.8s ease-in-out infinite; }
+  @keyframes cb-twinkle { 50% { transform: scale(.8) rotate(18deg); } }
+}
+
+/* A red dot on the jar when a new sticker is waiting */
+.k-jar.has-new::after { content: ""; position: absolute; top: 2px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: #E5482F; border: 3px solid var(--k-wall, #FFF3DC); }
+
+/* Your jar page */
+.jr-goal { margin: 0 0 10px; }
+.jr-goal-line { margin: 0 0 6px; font-weight: 800; }
+.jr-goal-line strong { font-size: 1.6rem; font-weight: 900; color: var(--leaf-deep); }
+.jr-bar { height: 18px; border-radius: 9px; overflow: hidden; background: color-mix(in srgb, var(--ink) 10%, var(--paper)); border: 2px solid var(--line); }
+.jr-bar span { display: block; height: 100%; background: var(--leaf); border-radius: 7px; transition: width .6s cubic-bezier(.3, 1.3, .5, 1); }
+.jr-goals { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.jr-goals .chip { min-height: 44px; }
+.jr-goals .chip.on { background: #246E37; color: #FFFFFF; border-color: #246E37; }
+.jr-streak { display: flex; align-items: center; gap: 6px; margin: 6px 0 4px; font-weight: 800; }
+.jr-streak:empty { display: none; }
+.jr-streak .k-flame { width: 24px; height: 24px; }
+.jr-grid { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.jr-cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; border-radius: 14px;
+  background: var(--paper); border: 2px solid var(--line); text-align: center; }
+.jr-cell img { width: 46px; height: 46px; }
+.jr-cell.locked img { filter: brightness(0); opacity: .14; }
+.jr-cell.locked .jr-name { color: var(--muted); }
+.jr-name { font-size: .75rem; font-weight: 800; line-height: 1.15; }
+.jr-n { position: absolute; top: 3px; right: 4px; padding: 0 5px; border-radius: 999px; background: #FFC94D; color: #2A1E08; font-size: .7rem; font-weight: 900; }
+.jr-cell.close { border-color: #C99A1F; box-shadow: 0 0 0 3px #FFE07A; }
+.jr-cell.new { border-color: #2F6F3E; box-shadow: 0 0 0 3px #A6D9AE; }
+@media (prefers-reduced-motion: no-preference) {
+  .jr-cell.new img { animation: jr-pop .6s .2s cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes jr-pop { from { transform: scale(.3) rotate(-20deg); } }
+}
+.jr-set { margin: 8px 0 12px; padding: 10px; border-radius: 14px; border: 2px dashed var(--line); }
+.jr-set.complete { border-style: solid; border-color: #C99A1F; background: color-mix(in srgb, #FFE07A 22%, var(--paper)); }
+.jr-set h4 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 6px; font-size: 1rem; }
+.jr-set .jr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+html.text-large .jr-grid, html.text-xl .jr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#jrWaste { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* The evening check */
+.ev-step { margin: 0 0 8px; text-align: center; font-weight: 800; color: var(--muted); }
+.ev-card { text-align: center; padding: 14px 10px; border-radius: 18px; background: var(--paper); border: 2px solid var(--line); }
+.ev-art { width: 72px; height: 72px; font-size: 56px; line-height: 72px; }
+.ev-card h3 { margin: 6px 0 2px; font-size: 1.4rem; }
+.ev-card p { margin: 0; }
+.ev-q { margin: 12px 0 8px; text-align: center; font-weight: 900; font-size: 1.1rem; }
+.ev-btns { display: grid; gap: 8px; }
+.ev-btns button { min-height: 52px; font-size: 1.05rem; font-weight: 900; }
+@media (prefers-reduced-motion: no-preference) {
+  #evBody .ev-card { animation: ev-in .28s cubic-bezier(.2, .9, .3, 1.2) both; }
+  @keyframes ev-in { from { transform: translateX(30px); opacity: 0; } }
+}
+
+/* Benji's shop, on the hats page */
+.ht-shop { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; margin: 6px 0 12px; text-align: left; }
+.ht-shop .ic { width: 26px; height: 26px; margin: 0; flex: none; }
+.ht-shop > span { display: flex; flex-direction: column; line-height: 1.2; }
+.ht-shop .small { font-weight: 700; color: var(--muted); }
+@media (prefers-color-scheme: dark) { .jr-cell.locked img { filter: brightness(0) invert(1); opacity: .16; } }

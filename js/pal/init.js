@@ -9,6 +9,8 @@ function buddyInit() {
     const a = b.dataset.pal;
     if (a === "audit") openAudit();
     if (a === "sample") loadSample();
+    if (a === "stickers") openJar();
+    if (a === "evening") openEvening();
     if (a === "clear-sample") clearSample();
     if (a === "plan") { showTab("plan"); openPlanner(); }
     if (a === "quick") { showTab("recipes"); $("#quickBtn").click(); }

@@ -1,0 +1,17 @@
+<!-- Your jar: this week's savings goal, your streak, and the sticker book of foods you've saved -->
+<dialog id="jarPage" class="screen page" data-accent="stats" aria-labelledby="jrTitle">
+  <div class="page-body">
+    <div class="page-hero">
+      <img class="hero-art" src="img/illustrations/tips-jar.svg" width="120" height="120" alt="">
+      <h2 id="jrTitle" data-t>Your jar</h2>
+    </div>
+    <div id="jrGoal" class="jr-goal"></div>
+    <p id="jrStreak" class="jr-streak"></p>
+    <h3 data-t>Sticker book</h3>
+    <p id="jrCount" class="muted small"></p>
+    <p class="muted small" data-t>Every food you use before its date earns its sticker. A gold ring means you saved it on its very last day.</p>
+    <div id="jrSeason"></div>
+    <ul id="jrBook" class="jr-grid"></ul>
+    <button type="button" id="jrWaste" class="wide"><svg class="ic" aria-hidden="true"><use href="img/icons/ui/jar.svg#i"/></svg> <span data-t>See Waste Less</span></button>
+  </div>
+</dialog>

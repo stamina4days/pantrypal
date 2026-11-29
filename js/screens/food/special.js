@@ -8,7 +8,7 @@ function todaysSpecial() {
     .filter(x => x.d !== null && x.d >= 0 && x.d <= 2).sort((a, b) => a.d - b.d);
   for (const { i } of urgent) {
     const best = recipesUsing(i.name, 3);
-    if (best.length) return { title: t("Today's special"), theme: t("Rescue mission"), x: best[seed % best.length],
+    if (best.length) return { title: t("Today's special"), theme: t("Rescue mission"), item: i, x: best[seed % best.length],
       why: t("Uses your {name} before it turns.", { name: i.name }) };
   }
   const late = new Date().getHours() >= 20;
@@ -23,6 +23,9 @@ function todaysSpecial() {
 function renderSpecial() {
   const box = $("#todaySpecial");
   if (!box) return;
+  // A food that needs saving today makes the board a mission, with one recipe and one tap
+  const m = typeof missionState === "function" ? missionState() : null;
+  if (m) { box.innerHTML = missionHtml(m); missionCheer(m); return; }
   const s = todaysSpecial();
   if (!s) { box.innerHTML = ""; return; }
   const r = s.x.recipe;
