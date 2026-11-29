@@ -10,6 +10,9 @@ A farmers market style: a striped awning across the top, price-tag food cards, f
 - **Every button opens its own page.** Pages slide in from the right with a striped awning in the color of their tab, and a Back button up top. Your phone's back button and swipe-back work too.
 - **Every page has an address,** so you can bookmark or share it. For example `#/recipe/shakshuka`, `#/cook/shakshuka`, `#/place/Fridge`, `#/collection/quick`, `#/plan/week`, `#/badges`, `#/tips`, `#/settings`.
 
+## New in version 11.27
+- **An intro cutscene.** The first time someone opens Benji's Kitchen, it's night and the shop is shut. Benji walks up the street with a crate of groceries, snaps his fingers, and the shutter rolls up. The lamp, the sign, and the sun come on, he leaps into the shop window, and the food flies out of his crate onto the shelves. Then the terms notice slides in underneath. It has sound effects (after the first tap), a Skip button, and a short, calm fade for phones set to reduce motion. Watch it again from Settings, Search, or `#/intro`. The code is in `js/features/intro/intro.js` and `css/components/intro.css`.
+
 ## New in version 11.26
 - **Today's mission.** When a food is about to go bad, the chalkboard on Today becomes a mission: "Save your bananas," with one recipe and a Cook it button. Cook it, or use the food, and Benji celebrates.
 - **A weekly goal in the jar.** The jar on the shelf now fills toward a savings goal for the week ($10 to start), counted from the food you use in time. Tap the jar to change the goal.
