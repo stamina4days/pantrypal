@@ -376,11 +376,12 @@ const Scenes = (() => {
 
   /* ---------- Benji's movies: watch any scene you've seen again ---------- */
   const MOVIES = [["intro", "How Benji opened his shop", "", "sun"], ["rescue"], ["goal"], ["streak"], ["hat"], ["recap"]];
+  /* Watchable: the intro always, any scene you've seen, or all of them with the movies pass */
+  const canWatch = id => id === "intro" || !!(settings.scenesSeen || {})[id] || (typeof ownsItem === "function" && ownsItem("movies"));
   function openMovies() {
-    const seen = settings.scenesSeen || {};
     $("#mvList").innerHTML = MOVIES.map(([id, title, , ic]) => {
       const sc = SCENES[id];
-      const open = id === "intro" || !!seen[id];
+      const open = canWatch(id);
       const name = title ? t(title) : t(sc.title);
       return `<li><button type="button" class="mv-row ${open ? "" : "locked"}" data-movie="${id}" ${open ? "" : 'aria-disabled="true"'}>
         <span class="mv-ic">${icon(open ? (ic || "star") : "lock")}</span>
@@ -394,10 +395,10 @@ const Scenes = (() => {
       const b = e.target.closest("[data-movie]");
       if (!b) return;
       const id = b.dataset.movie, seen = settings.scenesSeen || {};
-      if (id !== "intro" && !seen[id]) { toast(t(SCENES[id].locked)); sfx("tick"); return; }
+      if (!canWatch(id)) { toast(t(SCENES[id].locked)); sfx("tick"); return; }
       $("#moviesDialog").close();
       if (id === "intro") { if (typeof Intro !== "undefined") setTimeout(() => Intro.replay(), 250); return; }
-      setTimeout(() => play(id, seen[id], { replay: true }), 250);
+      setTimeout(() => play(id, seen[id] || null, { replay: true }), 250);
     });
   }
   return { play, busy, whenIdle, checkStreak, checkRescue, openMovies, init };
